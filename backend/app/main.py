@@ -6,11 +6,19 @@ from datetime import datetime, timedelta
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse, FileResponse
-from .nodes_service import get_nodes_data
-from .data_adapters import (
-    CSVExportAdapter, JSONExportAdapter, SnapshotComparator, 
-    ChartDataAdapter, TooltipAdapter
-)
+
+try:
+    from .nodes_service import get_nodes_data
+    from .data_adapters import (
+        CSVExportAdapter, JSONExportAdapter, SnapshotComparator,
+        ChartDataAdapter, TooltipAdapter
+    )
+except ImportError:  # pragma: no cover - supports running as app.main from the backend folder
+    from app.nodes_service import get_nodes_data
+    from app.data_adapters import (
+        CSVExportAdapter, JSONExportAdapter, SnapshotComparator,
+        ChartDataAdapter, TooltipAdapter
+    )
 
 app = FastAPI(title="Bitcoin Node Geography API", version="2.0.0")
 
